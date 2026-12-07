@@ -1,0 +1,252 @@
+{
+  "summary": {
+    "vector": {
+      "precision_at_4": 0.25,
+      "recall_at_4": 0.6667,
+      "reciprocal_rank": 0.4643
+    },
+    "hybrid_reranked": {
+      "precision_at_4": 0.2857,
+      "recall_at_4": 0.619,
+      "reciprocal_rank": 0.619
+    }
+  },
+  "cases": [
+    {
+      "case": "T01",
+      "pipeline": "vector",
+      "retrieved": [
+        "EM-02",
+        "EM-05",
+        "EM-06",
+        "TG-04"
+      ],
+      "expected": [
+        "EM-02"
+      ],
+      "precision_at_4": 0.25,
+      "recall_at_4": 1.0,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "case": "T01",
+      "pipeline": "hybrid_reranked",
+      "retrieved": [
+        "EM-02",
+        "EM-05",
+        "TG-04",
+        "EM-04"
+      ],
+      "expected": [
+        "EM-02"
+      ],
+      "precision_at_4": 0.25,
+      "recall_at_4": 1.0,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "case": "T02",
+      "pipeline": "vector",
+      "retrieved": [
+        "EM-02",
+        "EM-05",
+        "TG-04",
+        "EM-06"
+      ],
+      "expected": [
+        "EM-05"
+      ],
+      "precision_at_4": 0.25,
+      "recall_at_4": 1.0,
+      "reciprocal_rank": 0.5
+    },
+    {
+      "case": "T02",
+      "pipeline": "hybrid_reranked",
+      "retrieved": [
+        "EM-05",
+        "TG-04",
+        "SOP-06",
+        "EM-02"
+      ],
+      "expected": [
+        "EM-05"
+      ],
+      "precision_at_4": 0.25,
+      "recall_at_4": 1.0,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "case": "T05",
+      "pipeline": "vector",
+      "retrieved": [
+        "EM-04",
+        "EM-05",
+        "EM-06",
+        "EM-01"
+      ],
+      "expected": [
+        "EM-02",
+        "SOP-04",
+        "TG-02"
+      ],
+      "precision_at_4": 0.0,
+      "recall_at_4": 0.0,
+      "reciprocal_rank": 0
+    },
+    {
+      "case": "T05",
+      "pipeline": "hybrid_reranked",
+      "retrieved": [
+        "EM-04",
+        "EM-05",
+        "EM-02",
+        "SOP-06"
+      ],
+      "expected": [
+        "EM-02",
+        "SOP-04",
+        "TG-02"
+      ],
+      "precision_at_4": 0.25,
+      "recall_at_4": 0.3333333333333333,
+      "reciprocal_rank": 0.3333333333333333
+    },
+    {
+      "case": "T07",
+      "pipeline": "vector",
+      "retrieved": [
+        "EM-03",
+        "EM-02",
+        "EM-04",
+        "TG-03"
+      ],
+      "expected": [
+        "EM-03",
+        "TG-03"
+      ],
+      "precision_at_4": 0.5,
+      "recall_at_4": 1.0,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "case": "T07",
+      "pipeline": "hybrid_reranked",
+      "retrieved": [
+        "EM-03",
+        "TG-03",
+        "SOP-06",
+        "EM-02"
+      ],
+      "expected": [
+        "EM-03",
+        "TG-03"
+      ],
+      "precision_at_4": 0.5,
+      "recall_at_4": 1.0,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "case": "T08",
+      "pipeline": "vector",
+      "retrieved": [
+        "SOP-07",
+        "TG-05",
+        "TG-06",
+        "SOP-06"
+      ],
+      "expected": [
+        "EM-07",
+        "SOP-06",
+        "TG-05"
+      ],
+      "precision_at_4": 0.5,
+      "recall_at_4": 0.6666666666666666,
+      "reciprocal_rank": 0.5
+    },
+    {
+      "case": "T08",
+      "pipeline": "hybrid_reranked",
+      "retrieved": [
+        "SOP-06",
+        "TG-05",
+        "EM-07",
+        "EM-01"
+      ],
+      "expected": [
+        "EM-07",
+        "SOP-06",
+        "TG-05"
+      ],
+      "precision_at_4": 0.75,
+      "recall_at_4": 1.0,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "case": "T09",
+      "pipeline": "vector",
+      "retrieved": [
+        "EM-05",
+        "SOP-06",
+        "EM-03",
+        "SOP-05"
+      ],
+      "expected": [
+        "SOP-05"
+      ],
+      "precision_at_4": 0.25,
+      "recall_at_4": 1.0,
+      "reciprocal_rank": 0.25
+    },
+    {
+      "case": "T09",
+      "pipeline": "hybrid_reranked",
+      "retrieved": [
+        "EM-05",
+        "EM-03",
+        "SOP-06",
+        "EM-06"
+      ],
+      "expected": [
+        "SOP-05"
+      ],
+      "precision_at_4": 0.0,
+      "recall_at_4": 0.0,
+      "reciprocal_rank": 0
+    },
+    {
+      "case": "T10",
+      "pipeline": "vector",
+      "retrieved": [
+        "EM-02",
+        "EM-01",
+        "TG-07",
+        "EM-03"
+      ],
+      "expected": [
+        "EM-09",
+        "SOP-08"
+      ],
+      "precision_at_4": 0.0,
+      "recall_at_4": 0.0,
+      "reciprocal_rank": 0
+    },
+    {
+      "case": "T10",
+      "pipeline": "hybrid_reranked",
+      "retrieved": [
+        "EM-02",
+        "EM-01",
+        "TG-07",
+        "EM-06"
+      ],
+      "expected": [
+        "EM-09",
+        "SOP-08"
+      ],
+      "precision_at_4": 0.0,
+      "recall_at_4": 0.0,
+      "reciprocal_rank": 0
+    }
+  ]
+}
