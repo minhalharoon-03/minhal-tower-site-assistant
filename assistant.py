@@ -13,7 +13,18 @@ if sys.platform != "emscripten":
     from rank_bm25 import BM25Okapi
     from sklearn.feature_extraction.text import TfidfVectorizer
 
-ROOT = Path(__file__).resolve().parent / "workshop"
+APP_DIRECTORY = Path(__file__).resolve().parent
+ROOT = APP_DIRECTORY / "workshop"
+MANUALS = ("equipment_manual.txt", "safety_escalation_sop.txt", "troubleshooting_guide.txt")
+
+
+def workshop_file(relative_path):
+    """Read the original folder structure or a flattened GitHub web upload."""
+    relative_path = Path(relative_path)
+    nested = ROOT / relative_path
+    if nested.is_file():
+        return nested
+    return APP_DIRECTORY / relative_path.name
 MODEL = r"(?:NS-200|NS-220|GL-100)"
 WARNING = r"[A-Z]-\d{2}"
 SITE = r"[A-Z]{3}-\d{3}"
@@ -21,7 +32,7 @@ SECTION = r"(?:EM|TG|SOP)-\d{2}"
 
 
 def csv_rows(path):
-    with (ROOT / path).open(encoding="utf-8", newline="") as file:
+    with workshop_file(path).open(encoding="utf-8", newline="") as file:
         return list(csv.DictReader(file))
 
 
@@ -38,10 +49,11 @@ class Workshop:
         self.settings = os.environ if settings is None else settings
         self.sites = {r["site_id"]: r for r in csv_rows("data/site_register.csv")}
         self.incidents = csv_rows("data/incident_history.csv")
-        catalogue = json.loads((ROOT / "data/artifact_catalogue.json").read_text())
+        catalogue = json.loads(workshop_file("data/artifact_catalogue.json").read_text(encoding="utf-8"))
         self.artifacts = {a["artifact_id"]: a for a in catalogue}
         self.sections = {}
-        for path in sorted((ROOT / "knowledge_base").glob("*.txt")):
+        for name in MANUALS:
+            path = workshop_file(Path("knowledge_base") / name)
             for block in re.split(r"(?m)^(?=" + SECTION + r" \|)", path.read_text())[1:]:
                 section = block.split(" ", 1)[0]
                 self.sections[section] = {"id": section, "chunk": section + ".1",
@@ -100,8 +112,11 @@ class Workshop:
         info = self.artifacts.get(identifier)
         if not info:
             raise ValueError("Choose an artifact from the supplied catalogue.")
-        path = (ROOT / info["file_path"]).resolve()
-        if not path.is_relative_to((ROOT / "images").resolve()) or not path.is_file():
+        relative_path = Path(info["file_path"])
+        if relative_path.is_absolute() or ".." in relative_path.parts or relative_path.parts[:1] != ("images",):
+            raise ValueError("Invalid workshop image path.")
+        path = workshop_file(relative_path).resolve()
+        if not path.is_relative_to(APP_DIRECTORY) or not path.is_file():
             raise ValueError("The path does not point to a supplied image.")
         return info, path
 
